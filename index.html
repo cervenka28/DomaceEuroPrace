@@ -1,1 +1,904 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DomaceEuroPrace</title>
 
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+    --bg: #090d19;
+    --panel: #111a2e;
+    --panel2: #17233c;
+    --purple: #805cff;
+    --green: #20d69b;
+    --text: #ffffff;
+    --muted: #8995ad;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background:
+        radial-gradient(circle at 80% 0%, #272052 0%, transparent 35%),
+        var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+button, input {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    transition: .2s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.12);
+}
+
+.sidebar {
+    position: fixed;
+    width: 250px;
+    height: 100vh;
+    background: rgba(15, 23, 42, .95);
+    border-right: 1px solid #26314a;
+    padding: 30px 18px;
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: 900;
+    margin-bottom: 45px;
+    letter-spacing: -.8px;
+}
+
+.logo span {
+    color: var(--green);
+}
+
+.menu-title {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 800;
+    margin: 20px 12px 12px;
+    letter-spacing: 1.5px;
+}
+
+.nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.nav button {
+    background: transparent;
+    color: #aab5cb;
+    padding: 14px;
+    border-radius: 12px;
+    text-align: left;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.nav button.active {
+    background: linear-gradient(110deg, #7652ed, #5536bd);
+    color: white;
+    box-shadow: 0 7px 25px #704de844;
+}
+
+.main {
+    margin-left: 250px;
+    padding: 40px;
+    max-width: 1600px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+    gap: 15px;
+}
+
+.topbar h1 {
+    font-size: 27px;
+    font-weight: 900;
+}
+
+.topbar p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 7px;
+}
+
+.badge {
+    background: #17253c;
+    padding: 11px 16px;
+    border-radius: 12px;
+    font-size: 13px;
+    color: var(--green);
+    font-weight: 700;
+}
+
+.balance-card {
+    padding: 35px;
+    border-radius: 25px;
+    background:
+        radial-gradient(circle at 90% 20%, #ffffff22, transparent 30%),
+        linear-gradient(120deg, #7451ed, #39248e);
+    box-shadow: 0 15px 50px #6545c344;
+    margin-bottom: 25px;
+    position: relative;
+    overflow: hidden;
+}
+
+.balance-card::after {
+    content: "€";
+    position: absolute;
+    right: 45px;
+    top: -30px;
+    font-size: 190px;
+    font-weight: 900;
+    opacity: .08;
+}
+
+.balance-label {
+    color: #ded7ff;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.balance {
+    font-size: clamp(35px, 6vw, 55px);
+    font-weight: 900;
+    margin: 15px 0 25px;
+}
+
+.balance-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.primary-btn {
+    background: var(--green);
+    color: #071b16;
+    padding: 13px 20px;
+    border-radius: 11px;
+    font-weight: 800;
+}
+
+.secondary-btn {
+    background: #ffffff22;
+    color: white;
+    padding: 13px 20px;
+    border-radius: 11px;
+    font-weight: 700;
+    border: 1px solid #ffffff33;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: var(--panel);
+    border: 1px solid #26314a;
+    padding: 22px;
+    border-radius: 17px;
+}
+
+.stat-card small {
+    color: var(--muted);
+    font-weight: 600;
+}
+
+.stat-card h2 {
+    font-size: 28px;
+    margin-top: 13px;
+}
+
+.stat-icon {
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.section {
+    background: var(--panel);
+    border: 1px solid #26314a;
+    padding: 25px;
+    border-radius: 20px;
+    margin-bottom: 22px;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.section-header h2 {
+    font-size: 18px;
+}
+
+.section-header p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+.job-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 15px;
+}
+
+.job {
+    background: var(--panel2);
+    padding: 20px;
+    border-radius: 16px;
+    border: 1px solid #2a3650;
+}
+
+.job h3 {
+    font-size: 16px;
+    margin-bottom: 9px;
+}
+
+.job p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+.job-price {
+    color: var(--green);
+    font-size: 22px;
+    font-weight: 900;
+    margin-bottom: 18px;
+}
+
+.job button {
+    width: 100%;
+    background: var(--purple);
+    color: white;
+    padding: 12px;
+    border-radius: 10px;
+    font-weight: 700;
+}
+
+.empty {
+    color: var(--muted);
+    text-align: center;
+    padding: 35px 10px;
+    font-size: 14px;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #34415d;
+    background: #0c1425;
+    color: white;
+    border-radius: 10px;
+    margin: 9px 0 17px;
+    outline: none;
+}
+
+input:focus {
+    border-color: var(--purple);
+}
+
+label {
+    color: #b7c1d5;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.form-btn {
+    background: var(--purple);
+    color: white;
+    padding: 14px 22px;
+    border-radius: 10px;
+    font-weight: 800;
+}
+
+.history-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 17px;
+    background: var(--panel2);
+    border-radius: 12px;
+    margin-bottom: 10px;
+}
+
+.history-item small {
+    color: var(--muted);
+    display: block;
+    margin-top: 6px;
+}
+
+.status {
+    font-size: 12px;
+    font-weight: 800;
+    margin-top: 7px;
+}
+
+.green { color: var(--green); }
+.red { color: #ff657c; }
+.yellow { color: #ffca65; }
+
+.hidden {
+    display: none !important;
+}
+
+.modal-bg {
+    position: fixed;
+    inset: 0;
+    background: #000a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 10;
+}
+
+.modal {
+    width: 100%;
+    max-width: 440px;
+    background: #151f35;
+    border: 1px solid #34415d;
+    border-radius: 22px;
+    padding: 28px;
+    box-shadow: 0 20px 80px #0009;
+    position: relative;
+}
+
+.modal h2 {
+    margin-bottom: 12px;
+}
+
+.modal p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.modal-x {
+    position: absolute;
+    top: 17px;
+    right: 17px;
+    background: #28334b;
+    color: white;
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    font-size: 18px;
+}
+
+.modal-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.modal-buttons button {
+    padding: 14px;
+    border-radius: 10px;
+    font-weight: 800;
+}
+
+.payout-amount {
+    font-size: 42px;
+    font-weight: 900;
+    color: var(--green);
+    margin: 15px 0 25px;
+}
+
+.danger {
+    background: #ff526d;
+    color: white;
+}
+
+footer {
+    color: #65728a;
+    text-align: center;
+    font-size: 11px;
+    padding: 25px;
+}
+
+@media(max-width:850px) {
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+        padding: 15px;
+    }
+
+    .logo {
+        margin: 5px 10px 15px;
+    }
+
+    .nav {
+        flex-direction: row;
+        overflow-x: auto;
+    }
+
+    .nav button {
+        white-space: nowrap;
+    }
+
+    .menu-title {
+        display: none;
+    }
+
+    .main {
+        margin: 0;
+        padding: 20px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .topbar h1 {
+        font-size: 22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+    <div class="logo">💶 Domace<span>Euro</span>Prace</div>
+
+    <div class="menu-title">HLAVNÉ MENU</div>
+
+    <div class="nav">
+        <button class="active" onclick="showPage('dashboard',this)">🏠 Dashboard</button>
+        <button onclick="showPage('jobs',this)">🧰 Práce</button>
+        <button onclick="showPage('history',this)">📜 History</button>
+        <button onclick="showPage('payout',this)">🏦 Výplata</button>
+        <button onclick="showPage('settings',this)">⚙️ Nastavenia</button>
+    </div>
+</aside>
+
+<main class="main">
+
+    <div class="topbar">
+        <div>
+            <h1 id="pageTitle">Dashboard</h1>
+            <p>Vitaj v DomaceEuroPrace! 💜</p>
+        </div>
+        <div class="badge">● Systém aktívny</div>
+    </div>
+
+    <!-- DASHBOARD -->
+
+    <div id="dashboard">
+
+        <div class="balance-card">
+            <div class="balance-label">TVOJ AKTUÁLNY ZOSTATOK</div>
+            <div class="balance" id="balance">1,00 €</div>
+
+            <div class="balance-actions">
+                <button class="primary-btn" onclick="showPage('jobs')">＋ Pridať prácu</button>
+                <button class="secondary-btn" onclick="showPage('payout')">🏦 Výplata</button>
+            </div>
+        </div>
+
+        <div class="grid">
+            <div class="stat-card">
+                <div class="stat-icon">🧰</div>
+                <small>Vytvorené práce</small>
+                <h2 id="jobCount">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">✅</div>
+                <small>Dokončené práce</small>
+                <h2 id="completedCount">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">📜</div>
+                <small>Záznamy v histórii</small>
+                <h2 id="historyCount">0</h2>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header">
+                <div>
+                    <h2>⚡ Tvoje práce</h2>
+                    <p>Vyber si prácu a začni zarábať.</p>
+                </div>
+            </div>
+            <div class="job-grid" id="dashboardJobs"></div>
+        </div>
+    </div>
+
+    <!-- JOBS -->
+
+    <div id="jobs" class="hidden">
+
+        <div class="section">
+            <div class="section-header">
+                <div>
+                    <h2>➕ Vytvoriť novú prácu</h2>
+                    <p>Vytvor si vlastnú domácu pracovnú ponuku.</p>
+                </div>
+            </div>
+
+            <form id="jobForm">
+                <label>Názov práce</label>
+                <input id="jobName" placeholder="Napr. Upratanie izby" required maxlength="50">
+
+                <label>Odmena (€)</label>
+                <input id="jobReward" type="number" placeholder="Napr. 5" min="0.01" max="1000000" step="0.01" required>
+
+                <button class="form-btn" type="submit">＋ Uložiť prácu</button>
+            </form>
+        </div>
+
+        <div class="section">
+            <div class="section-header">
+                <div>
+                    <h2>🧰 Všetky tvoje práce</h2>
+                    <p>Tu nájdeš všetky uložené pracovné ponuky.</p>
+                </div>
+            </div>
+
+            <div class="job-grid" id="allJobs"></div>
+        </div>
+    </div>
+
+    <!-- HISTORY -->
+
+    <div id="history" class="hidden">
+        <div class="section">
+            <div class="section-header">
+                <div>
+                    <h2>📜 História prác</h2>
+                    <p>Každé otvorenie práce sa tu zaznamená.</p>
+                </div>
+            </div>
+            <div id="historyList"></div>
+        </div>
+    </div>
+
+    <!-- PAYOUT -->
+
+    <div id="payout" class="hidden">
+        <div class="section">
+            <button class="modal-x" onclick="showPage('dashboard')">✕</button>
+
+            <h2>🏦 Tvoja výplata</h2>
+            <p style="color:var(--muted);margin-top:10px">
+                Tu si môžeš vyplatiť všetky svoje zarobené peniaze.
+            </p>
+
+            <div class="payout-amount" id="payoutAmount">1,00 €</div>
+
+            <button class="primary-btn" onclick="confirmPayout()">
+                💶 POTVRDIŤ VÝPLATU
+            </button>
+        </div>
+    </div>
+
+    <!-- SETTINGS -->
+
+    <div id="settings" class="hidden">
+        <div class="section">
+            <h2>⚙️ Nastavenia</h2>
+            <p style="color:var(--muted);margin:12px 0 20px">
+                Spravuj svoj virtuálny účet.
+            </p>
+
+            <button class="danger" style="padding:14px;border-radius:10px;font-weight:800"
+                onclick="resetAccount()">
+                🔄 Vynulovať účet
+            </button>
+
+            <p style="color:var(--muted);margin-top:15px">
+                Reset nastaví zostatok na 0 €. História a pracovné ponuky zostanú zachované.
+            </p>
+        </div>
+    </div>
+
+    <footer>DomaceEuroPrace © 2026 | Tvoja domáca ekonomika 💶</footer>
+</main>
+
+<!-- MODAL PRÁCE -->
+
+<div class="modal-bg hidden" id="jobModal">
+    <div class="modal">
+        <button class="modal-x" onclick="closeModal()">✕</button>
+
+        <h2 id="modalName">Práca</h2>
+        <p id="modalDescription">Informácie o práci.</p>
+
+        <div class="payout-amount" id="modalReward">0,00 €</div>
+
+        <div class="modal-buttons">
+            <button class="primary-btn" id="startButton" onclick="startJob()">▶ ZAČAŤ PRÁCU</button>
+            <button class="primary-btn hidden" id="finishButton" onclick="finishJob()">✅ HOTOVO</button>
+            <button class="danger hidden" id="cancelButton" onclick="cancelJob()">✕ UKONČIŤ PRÁCU</button>
+        </div>
+    </div>
+</div>
+
+<script>
+
+let data = JSON.parse(localStorage.getItem("domaceEuroData")) || {
+    balance: 1,
+    jobs: [],
+    history: [],
+    completed: 0,
+    activeHistoryId: null
+};
+
+let currentJobId = null;
+let currentHistoryId = null;
+
+function save() {
+    localStorage.setItem("domaceEuroData", JSON.stringify(data));
+    update();
+}
+
+function money(value) {
+    return Number(value).toLocaleString("sk-SK", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    }) + " €";
+}
+
+function showPage(page, button) {
+    ["dashboard","jobs","history","payout","settings"].forEach(p => {
+        document.getElementById(p).classList.add("hidden");
+    });
+
+    document.getElementById(page).classList.remove("hidden");
+
+    document.getElementById("pageTitle").textContent = {
+        dashboard:"Dashboard",
+        jobs:"Tvoje práce",
+        history:"History",
+        payout:"Výplata",
+        settings:"Nastavenia"
+    }[page];
+
+    document.querySelectorAll(".nav button").forEach(b => b.classList.remove("active"));
+
+    if(button) button.classList.add("active");
+
+    update();
+}
+
+document.getElementById("jobForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    let name = document.getElementById("jobName").value.trim();
+    let reward = Number(document.getElementById("jobReward").value);
+
+    if(!name || !Number.isFinite(reward) || reward <= 0) return;
+
+    data.jobs.push({
+        id: Date.now() + Math.random(),
+        name,
+        reward
+    });
+
+    this.reset();
+    save();
+
+    alert("🎉 Práca bola úspešne uložená!");
+});
+
+function openJob(id) {
+    let job = data.jobs.find(j => j.id === id);
+    if(!job) return;
+
+    currentJobId = id;
+
+    let historyEntry = {
+        id: Date.now() + Math.random(),
+        jobName: job.name,
+        reward: job.reward,
+        date: new Date().toLocaleString("sk-SK"),
+        status: "Otvorená"
+    };
+
+    data.history.unshift(historyEntry);
+    currentHistoryId = historyEntry.id;
+
+    if(data.activeHistoryId !== null) {
+        currentHistoryId = null;
+    }
+
+    save();
+
+    document.getElementById("modalName").textContent = job.name;
+    document.getElementById("modalDescription").textContent =
+        "Odmena za dokončenie tejto práce:";
+    document.getElementById("modalReward").textContent = money(job.reward);
+
+    let isWorking = data.activeHistoryId === currentHistoryId && currentHistoryId !== null;
+
+    document.getElementById("startButton").classList.toggle("hidden", isWorking || data.activeHistoryId !== null);
+    document.getElementById("finishButton").classList.toggle("hidden", !isWorking);
+    document.getElementById("cancelButton").classList.toggle("hidden", !isWorking);
+
+    document.getElementById("jobModal").classList.remove("hidden");
+}
+
+function startJob() {
+    if(data.activeHistoryId !== null) {
+        alert("Najprv dokonči alebo ukonči svoju aktuálnu prácu!");
+        return;
+    }
+
+    let entry = data.history.find(h => h.id === currentHistoryId);
+    if(!entry) return;
+
+    entry.status = "Rozpracovaná";
+    data.activeHistoryId = currentHistoryId;
+
+    save();
+
+    document.getElementById("startButton").classList.add("hidden");
+    document.getElementById("finishButton").classList.remove("hidden");
+    document.getElementById("cancelButton").classList.remove("hidden");
+}
+
+function finishJob() {
+    let entry = data.history.find(h => h.id === currentHistoryId);
+    if(!entry || data.activeHistoryId !== currentHistoryId) return;
+
+    data.balance += entry.reward;
+    data.completed++;
+    entry.status = "Dokončená";
+    data.activeHistoryId = null;
+
+    save();
+    closeModal();
+
+    alert("🎉 Práca dokončená! Získal si " + money(entry.reward));
+}
+
+function cancelJob() {
+    let entry = data.history.find(h => h.id === currentHistoryId);
+    if(!entry || data.activeHistoryId !== currentHistoryId) return;
+
+    entry.status = "Zrušená";
+    data.activeHistoryId = null;
+
+    save();
+    closeModal();
+
+    alert("Práca bola ukončená. Odmenu si nedostal.");
+}
+
+function closeModal() {
+    document.getElementById("jobModal").classList.add("hidden");
+    currentJobId = null;
+    currentHistoryId = null;
+}
+
+function confirmPayout() {
+    if(data.balance <= 0) {
+        alert("Nemáš žiadne peniaze na vyplatenie.");
+        return;
+    }
+
+    if(!confirm("Naozaj chceš vyplatiť " + money(data.balance) + "? Zostatok bude 0 €."))
+        return;
+
+    data.balance = 0;
+    save();
+
+    alert("💶 Výplata bola úspešná! Tvoj zostatok je 0 €.");
+    showPage("dashboard");
+}
+
+function resetAccount() {
+    if(!confirm("Naozaj chceš vynulovať svoj účet?")) return;
+
+    data.balance = 0;
+    save();
+
+    alert("Účet bol vynulovaný na 0 €.");
+}
+
+function update() {
+    document.getElementById("balance").textContent = money(data.balance);
+    document.getElementById("payoutAmount").textContent = money(data.balance);
+
+    document.getElementById("jobCount").textContent = data.jobs.length;
+    document.getElementById("completedCount").textContent = data.completed;
+    document.getElementById("historyCount").textContent = data.history.length;
+
+    renderJobs();
+    renderHistory();
+}
+
+function renderJobs() {
+    let html = "";
+
+    data.jobs.forEach(job => {
+        html += `
+            <div class="job">
+                <h3>${escapeHTML(job.name)}</h3>
+                <p>Domáca práca</p>
+                <div class="job-price">${money(job.reward)}</div>
+                <button onclick="openJob(${job.id})">OTVORIŤ PRÁCU →</button>
+            </div>
+        `;
+    });
+
+    let empty = '<div class="empty">Zatiaľ nemáš žiadne práce. Vytvor si prvú! 💶</div>';
+
+    document.getElementById("allJobs").innerHTML = html || empty;
+    document.getElementById("dashboardJobs").innerHTML = html || empty;
+}
+
+function renderHistory() {
+    let html = "";
+
+    data.history.forEach(entry => {
+        let color = entry.status === "Dokončená" ? "green" :
+                    entry.status === "Zrušená" ? "red" : "yellow";
+
+        html += `
+            <div class="history-item">
+                <div>
+                    <strong>${escapeHTML(entry.jobName)}</strong>
+                    <small>${entry.date}</small>
+                    <div class="status ${color}">${entry.status}</div>
+                </div>
+                <strong>${money(entry.reward)}</strong>
+            </div>
+        `;
+    });
+
+    document.getElementById("historyList").innerHTML =
+        html || '<div class="empty">Tvoja história je zatiaľ prázdna. 📜</div>';
+}
+
+function escapeHTML(text) {
+    return String(text).replace(/[&<>"']/g, char => ({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#039;"
+    })[char]);
+}
+
+update();
+
+</script>
+
+</body>
+</html>
