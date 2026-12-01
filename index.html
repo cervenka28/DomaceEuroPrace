@@ -9,479 +9,508 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
 
 :root {
-    --bg: #090d19;
-    --panel: #111a2e;
-    --panel2: #17233c;
-    --purple: #805cff;
-    --green: #20d69b;
-    --text: #ffffff;
-    --muted: #8995ad;
+    --bg:#090d19;
+    --panel:#111a2e;
+    --panel2:#17233c;
+    --purple:#805cff;
+    --green:#20d69b;
+    --muted:#8995ad;
 }
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+* {box-sizing:border-box}
 
 body {
-    font-family: 'Inter', sans-serif;
-    background:
-        radial-gradient(circle at 80% 0%, #272052 0%, transparent 35%),
-        var(--bg);
-    color: var(--text);
-    min-height: 100vh;
+    margin:0;
+    font-family:Inter,Arial,sans-serif;
+    background:radial-gradient(circle at 80% 0%,#272052,transparent 35%),var(--bg);
+    color:white;
+    min-height:100vh;
 }
 
-button, input {
-    font-family: inherit;
+button,input {font:inherit}
+button {cursor:pointer;border:0;transition:.2s}
+button:hover {transform:translateY(-2px);filter:brightness(1.1)}
+.hidden {display:none!important}
+
+input {
+    width:100%;
+    padding:14px;
+    margin:9px 0 17px;
+    background:#0c1425;
+    color:white;
+    border:1px solid #34415d;
+    border-radius:10px;
+    outline:none;
 }
 
-button {
-    cursor: pointer;
-    border: none;
-    transition: .2s;
+input:focus {border-color:var(--purple)}
+label {font-size:13px;font-weight:700;color:#b7c1d5}
+
+.primary-btn,.secondary-btn,.form-btn,.danger-btn {
+    padding:13px 17px;
+    border-radius:10px;
+    font-weight:800;
+    font-size:13px;
 }
 
-button:hover {
-    transform: translateY(-2px);
-    filter: brightness(1.12);
+.primary-btn {background:var(--green);color:#071b16}
+.secondary-btn {background:#ffffff22;color:white;border:1px solid #ffffff33}
+.form-btn {background:var(--purple);color:white}
+.danger-btn {background:#3a1c30;color:#ff8799;border:1px solid #713046}
+
+/* LOGIN */
+
+#authScreen {
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
 }
+
+.auth-card {
+    width:100%;
+    max-width:440px;
+    padding:34px;
+    background:var(--panel);
+    border:1px solid #34415d;
+    border-radius:25px;
+    box-shadow:0 20px 80px #0008;
+}
+
+.auth-logo {
+    text-align:center;
+    font-size:27px;
+    font-weight:900;
+}
+
+.auth-logo span,.logo span {color:var(--green)}
+
+.auth-subtitle {
+    text-align:center;
+    color:var(--muted);
+    font-size:13px;
+    margin:12px 0 28px;
+}
+
+.auth-tabs {
+    display:flex;
+    gap:5px;
+    padding:5px;
+    background:#0c1425;
+    border-radius:12px;
+    margin-bottom:25px;
+}
+
+.auth-tabs button {
+    flex:1;
+    padding:12px;
+    background:transparent;
+    color:var(--muted);
+    border-radius:9px;
+    font-weight:800;
+}
+
+.auth-tabs button.active {
+    background:var(--purple);
+    color:white;
+}
+
+.auth-submit {
+    width:100%;
+    padding:15px;
+    margin-top:15px;
+    border-radius:10px;
+    background:linear-gradient(110deg,#805cff,#5536bd);
+    color:white;
+    font-weight:900;
+}
+
+.auth-message {
+    color:#ff8799;
+    text-align:center;
+    font-size:13px;
+    margin-top:15px;
+}
+
+.auth-note {
+    color:var(--muted);
+    text-align:center;
+    font-size:11px;
+    margin-top:20px;
+    line-height:1.6;
+}
+
+/* SIDEBAR */
 
 .sidebar {
-    position: fixed;
-    width: 250px;
-    height: 100vh;
-    background: rgba(15, 23, 42, .95);
-    border-right: 1px solid #26314a;
-    padding: 30px 18px;
+    position:fixed;
+    top:0;
+    bottom:0;
+    left:0;
+    width:250px;
+    padding:28px 17px;
+    background:#0f172a;
+    border-right:1px solid #26314a;
+    overflow-y:auto;
 }
 
 .logo {
-    font-size: 21px;
-    font-weight: 900;
-    margin-bottom: 45px;
-    letter-spacing: -.8px;
-}
-
-.logo span {
-    color: var(--green);
+    font-size:20px;
+    font-weight:900;
+    margin:5px 8px 40px;
 }
 
 .menu-title {
-    color: var(--muted);
-    font-size: 11px;
-    font-weight: 800;
-    margin: 20px 12px 12px;
-    letter-spacing: 1.5px;
+    color:var(--muted);
+    font-size:10px;
+    font-weight:800;
+    margin:20px 12px 12px;
+    letter-spacing:1.5px;
 }
 
 .nav {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
+    display:flex;
+    flex-direction:column;
+    gap:7px;
 }
 
 .nav button {
-    background: transparent;
-    color: #aab5cb;
-    padding: 14px;
-    border-radius: 12px;
-    text-align: left;
-    font-size: 14px;
-    font-weight: 600;
+    padding:14px;
+    border-radius:11px;
+    text-align:left;
+    background:transparent;
+    color:#aab5cb;
+    font-size:13px;
+    font-weight:700;
 }
 
 .nav button.active {
-    background: linear-gradient(110deg, #7652ed, #5536bd);
-    color: white;
-    box-shadow: 0 7px 25px #704de844;
+    background:linear-gradient(110deg,#7652ed,#5536bd);
+    color:white;
 }
 
+/* MAIN */
+
 .main {
-    margin-left: 250px;
-    padding: 40px;
-    max-width: 1600px;
+    margin-left:250px;
+    padding:38px;
+    max-width:1600px;
 }
 
 .topbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 35px;
-    gap: 15px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    margin-bottom:30px;
 }
 
-.topbar h1 {
-    font-size: 27px;
-    font-weight: 900;
-}
-
-.topbar p {
-    color: var(--muted);
-    font-size: 13px;
-    margin-top: 7px;
-}
+.topbar h1 {font-size:27px;margin:0}
+.topbar p {color:var(--muted);font-size:13px;margin-top:7px}
 
 .badge {
-    background: #17253c;
-    padding: 11px 16px;
-    border-radius: 12px;
-    font-size: 13px;
-    color: var(--green);
-    font-weight: 700;
+    padding:10px 14px;
+    background:#142a2a;
+    color:var(--green);
+    border-radius:12px;
+    font-size:12px;
+    font-weight:800;
 }
+
+/* DASHBOARD */
 
 .balance-card {
-    padding: 35px;
-    border-radius: 25px;
-    background:
-        radial-gradient(circle at 90% 20%, #ffffff22, transparent 30%),
-        linear-gradient(120deg, #7451ed, #39248e);
-    box-shadow: 0 15px 50px #6545c344;
-    margin-bottom: 25px;
-    position: relative;
-    overflow: hidden;
+    padding:34px;
+    border-radius:24px;
+    background:radial-gradient(circle at 90% 15%,#ffffff24,transparent 31%),linear-gradient(120deg,#7451ed,#39248e);
+    box-shadow:0 15px 50px #6545c344;
+    margin-bottom:23px;
 }
 
-.balance-card::after {
-    content: "€";
-    position: absolute;
-    right: 45px;
-    top: -30px;
-    font-size: 190px;
-    font-weight: 900;
-    opacity: .08;
-}
-
-.balance-label {
-    color: #ded7ff;
-    font-size: 14px;
-    font-weight: 600;
-}
+.balance-label {color:#ded7ff;font-size:13px;font-weight:700}
 
 .balance {
-    font-size: clamp(35px, 6vw, 55px);
-    font-weight: 900;
-    margin: 15px 0 25px;
+    font-size:clamp(36px,6vw,55px);
+    font-weight:900;
+    margin:15px 0 24px;
 }
 
-.balance-actions {
-    display: flex;
-    gap: 12px;
-    flex-wrap: wrap;
-}
-
-.primary-btn {
-    background: var(--green);
-    color: #071b16;
-    padding: 13px 20px;
-    border-radius: 11px;
-    font-weight: 800;
-}
-
-.secondary-btn {
-    background: #ffffff22;
-    color: white;
-    padding: 13px 20px;
-    border-radius: 11px;
-    font-weight: 700;
-    border: 1px solid #ffffff33;
-}
+.balance-actions {display:flex;flex-wrap:wrap;gap:10px}
 
 .grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
-    margin-bottom: 30px;
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:16px;
+    margin-bottom:25px;
 }
 
 .stat-card {
-    background: var(--panel);
-    border: 1px solid #26314a;
-    padding: 22px;
-    border-radius: 17px;
+    padding:21px;
+    border:1px solid #26314a;
+    border-radius:16px;
+    background:var(--panel);
 }
 
-.stat-card small {
-    color: var(--muted);
-    font-weight: 600;
-}
-
-.stat-card h2 {
-    font-size: 28px;
-    margin-top: 13px;
-}
-
-.stat-icon {
-    font-size: 25px;
-    margin-bottom: 15px;
-}
+.stat-icon {font-size:24px;margin-bottom:13px}
+.stat-card small {color:var(--muted);font-size:12px;font-weight:700}
+.stat-card h2 {font-size:25px;margin:9px 0 0}
 
 .section {
-    background: var(--panel);
-    border: 1px solid #26314a;
-    padding: 25px;
-    border-radius: 20px;
-    margin-bottom: 22px;
+    padding:24px;
+    border:1px solid #26314a;
+    border-radius:19px;
+    background:var(--panel);
+    margin-bottom:21px;
 }
 
-.section-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 22px;
-}
-
-.section-header h2 {
-    font-size: 18px;
-}
-
-.section-header p {
-    color: var(--muted);
-    font-size: 12px;
-    margin-top: 6px;
-}
-
-.job-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-    gap: 15px;
-}
-
-.job {
-    background: var(--panel2);
-    padding: 20px;
-    border-radius: 16px;
-    border: 1px solid #2a3650;
-}
-
-.job h3 {
-    font-size: 16px;
-    margin-bottom: 9px;
-}
-
-.job p {
-    color: var(--muted);
-    font-size: 13px;
-    margin-bottom: 18px;
-}
-
-.job-price {
-    color: var(--green);
-    font-size: 22px;
-    font-weight: 900;
-    margin-bottom: 18px;
-}
-
-.job button {
-    width: 100%;
-    background: var(--purple);
-    color: white;
-    padding: 12px;
-    border-radius: 10px;
-    font-weight: 700;
+.section h2 {font-size:18px;margin:0}
+.section-header {margin-bottom:20px}
+.section-header p,.account-info {
+    color:var(--muted);
+    font-size:12px;
+    line-height:1.7;
+    margin-top:8px;
 }
 
 .empty {
-    color: var(--muted);
-    text-align: center;
-    padding: 35px 10px;
-    font-size: 14px;
+    padding:32px 10px;
+    color:var(--muted);
+    text-align:center;
+    font-size:13px;
 }
 
-input {
-    width: 100%;
-    padding: 14px;
-    border: 1px solid #34415d;
-    background: #0c1425;
-    color: white;
-    border-radius: 10px;
-    margin: 9px 0 17px;
-    outline: none;
+/* PRACE */
+
+.job-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+    gap:14px;
 }
 
-input:focus {
-    border-color: var(--purple);
+.job {
+    padding:19px;
+    border:1px solid #2a3650;
+    border-radius:15px;
+    background:var(--panel2);
 }
 
-label {
-    color: #b7c1d5;
-    font-size: 13px;
-    font-weight: 700;
+.job h3 {font-size:15px;margin:0 0 8px;overflow-wrap:anywhere}
+.job p {color:var(--muted);font-size:12px}
+.job-price {color:var(--green);font-size:21px;font-weight:900;margin:15px 0}
+
+.job-actions {display:flex;flex-direction:column;gap:8px}
+.job-actions button {width:100%;padding:11px;border-radius:9px;font-weight:800}
+.open-btn {background:var(--purple);color:white}
+.delete-btn {background:#3a1c30;color:#ff8799;border:1px solid #713046}
+
+/* HISTORY AND TRANSACTIONS */
+
+.history-item,.transaction-item {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:14px;
+    padding:15px;
+    margin-bottom:9px;
+    border:1px solid #273550;
+    border-radius:12px;
+    background:var(--panel2);
 }
 
-.form-btn {
-    background: var(--purple);
-    color: white;
-    padding: 14px 22px;
-    border-radius: 10px;
-    font-weight: 800;
+.history-item strong,.transaction-item strong {font-size:13px}
+.history-item small,.transaction-item small {
+    display:block;
+    color:var(--muted);
+    font-size:11px;
+    margin-top:6px;
 }
 
-.history-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-    padding: 17px;
-    background: var(--panel2);
-    border-radius: 12px;
-    margin-bottom: 10px;
-}
+.status {font-size:11px;font-weight:900;margin-top:7px}
+.green {color:var(--green)}
+.red {color:#ff657c}
+.yellow {color:#ffca65}
 
-.history-item small {
-    color: var(--muted);
-    display: block;
-    margin-top: 6px;
-}
+.transaction-amount {font-size:14px;font-weight:900;white-space:nowrap}
+.income {color:var(--green)}
+.outcome {color:#ff9caa}
+.neutral {color:#c8baff}
 
-.status {
-    font-size: 12px;
-    font-weight: 800;
-    margin-top: 7px;
-}
+/* VYPLATA */
 
-.green { color: var(--green); }
-.red { color: #ff657c; }
-.yellow { color: #ffca65; }
-
-.hidden {
-    display: none !important;
-}
-
-.modal-bg {
-    position: fixed;
-    inset: 0;
-    background: #000a;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-    z-index: 10;
-}
-
-.modal {
-    width: 100%;
-    max-width: 440px;
-    background: #151f35;
-    border: 1px solid #34415d;
-    border-radius: 22px;
-    padding: 28px;
-    box-shadow: 0 20px 80px #0009;
-    position: relative;
-}
-
-.modal h2 {
-    margin-bottom: 12px;
-}
-
-.modal p {
-    color: var(--muted);
-    font-size: 13px;
-    line-height: 1.7;
-    margin-bottom: 20px;
-}
-
+.payout-box {position:relative}
 .modal-x {
-    position: absolute;
-    top: 17px;
-    right: 17px;
-    background: #28334b;
-    color: white;
-    width: 34px;
-    height: 34px;
-    border-radius: 9px;
-    font-size: 18px;
-}
-
-.modal-buttons {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-
-.modal-buttons button {
-    padding: 14px;
-    border-radius: 10px;
-    font-weight: 800;
+    position:absolute;
+    top:18px;
+    right:18px;
+    width:35px;
+    height:35px;
+    border-radius:9px;
+    background:#28334b;
+    color:white;
+    font-size:17px;
 }
 
 .payout-amount {
-    font-size: 42px;
-    font-weight: 900;
-    color: var(--green);
-    margin: 15px 0 25px;
+    color:var(--green);
+    font-size:40px;
+    font-weight:900;
+    margin:20px 0 25px;
 }
 
-.danger {
-    background: #ff526d;
-    color: white;
+/* SPORIACI UCET */
+
+.savings-card {
+    padding:30px;
+    border:1px solid #298e87;
+    border-radius:21px;
+    background:linear-gradient(120deg,#126d69,#153d60);
+    margin-bottom:22px;
 }
+
+.savings-card h2 {color:#b7eeee;font-size:13px;margin-bottom:14px}
+.savings-card .amount {font-size:40px;font-weight:900}
+.savings-card p {color:#b7eeee;font-size:12px}
+
+.transfer-grid {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:17px;
+}
+
+.transfer-card {
+    padding:22px;
+    border:1px solid #34415d;
+    border-radius:15px;
+    background:var(--panel2);
+}
+
+.transfer-card h3 {font-size:16px;margin:0 0 10px}
+.transfer-card p {font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:17px}
+.transfer-card button {width:100%}
 
 footer {
-    color: #65728a;
-    text-align: center;
-    font-size: 11px;
-    padding: 25px;
+    padding:24px;
+    color:#65728a;
+    text-align:center;
+    font-size:11px;
 }
 
-@media(max-width:850px) {
+/* MODAL PRACE */
+
+.modal-bg {
+    position:fixed;
+    z-index:20;
+    inset:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    background:#000a;
+}
+
+.modal {
+    position:relative;
+    width:100%;
+    max-width:430px;
+    padding:27px;
+    border:1px solid #34415d;
+    border-radius:21px;
+    background:#151f35;
+}
+
+.modal h2 {margin:0 45px 10px 0}
+.modal p {color:var(--muted);font-size:13px;line-height:1.7}
+.modal-buttons {display:flex;flex-direction:column;gap:9px}
+.modal-buttons button {padding:13px;border-radius:10px;font-weight:800}
+
+@media(max-width:900px) {
     .sidebar {
-        position: relative;
-        width: 100%;
-        height: auto;
-        padding: 15px;
+        position:relative;
+        width:100%;
+        height:auto;
+        padding:14px;
     }
 
-    .logo {
-        margin: 5px 10px 15px;
-    }
+    .logo {margin:5px 8px 14px}
+    .menu-title {display:none}
+    .nav {flex-direction:row;overflow-x:auto}
+    .nav button {white-space:nowrap;width:auto}
+    .main {margin:0;padding:22px}
+}
 
-    .nav {
-        flex-direction: row;
-        overflow-x: auto;
-    }
-
-    .nav button {
-        white-space: nowrap;
-    }
-
-    .menu-title {
-        display: none;
-    }
-
-    .main {
-        margin: 0;
-        padding: 20px;
-    }
-
-    .grid {
-        grid-template-columns: 1fr;
-    }
-
-    .topbar h1 {
-        font-size: 22px;
-    }
+@media(max-width:620px) {
+    .main {padding:17px}
+    .topbar h1 {font-size:22px}
+    .grid,.transfer-grid {grid-template-columns:1fr}
+    .section {padding:19px}
+    .auth-card {padding:25px 20px}
 }
 </style>
 </head>
 
 <body>
 
+<!-- PRIHLASENIE -->
+
+<div id="authScreen">
+    <div class="auth-card">
+
+        <div class="auth-logo">💶 Domace<span>Euro</span>Prace</div>
+        <p class="auth-subtitle">Tvoja osobná domáca ekonomika.</p>
+
+        <div class="auth-tabs">
+            <button id="loginTab" class="active" onclick="setAuthMode('login')">LOGIN</button>
+            <button id="signupTab" onclick="setAuthMode('signup')">SIGN UP</button>
+        </div>
+
+        <form id="loginForm">
+            <h2>Vitaj späť! 👋</h2>
+            <label>Používateľské meno</label>
+            <input id="loginUsername" required maxlength="20">
+            <label>Heslo</label>
+            <input id="loginPassword" type="password" required>
+            <button class="auth-submit">PRIHLÁSIŤ SA →</button>
+        </form>
+
+        <form id="signupForm" class="hidden">
+            <h2>Vytvor si účet! 🚀</h2>
+            <label>Používateľské meno</label>
+            <input id="signupUsername" minlength="3" maxlength="20" required>
+            <label>Heslo</label>
+            <input id="signupPassword" type="password" minlength="6" required>
+            <button class="auth-submit">VYTVORIŤ ÚČET →</button>
+        </form>
+
+        <div id="authMessage" class="auth-message"></div>
+
+        <div class="auth-note">
+            Účty sa ukladajú v tomto prehliadači.
+            Nepoužívaj svoje skutočné heslo.
+        </div>
+    </div>
+</div>
+
+<!-- APLIKACIA -->
+
+<div id="appShell" class="hidden">
+
 <aside class="sidebar">
+
     <div class="logo">💶 Domace<span>Euro</span>Prace</div>
 
     <div class="menu-title">HLAVNÉ MENU</div>
 
-    <div class="nav">
-        <button class="active" onclick="showPage('dashboard',this)">🏠 Dashboard</button>
-        <button onclick="showPage('jobs',this)">🧰 Práce</button>
-        <button onclick="showPage('history',this)">📜 History</button>
-        <button onclick="showPage('payout',this)">🏦 Výplata</button>
-        <button onclick="showPage('settings',this)">⚙️ Nastavenia</button>
-    </div>
+    <nav class="nav">
+        <button data-page="dashboard" class="active" onclick="showPage('dashboard')">🏠 Dashboard</button>
+        <button data-page="jobs" onclick="showPage('jobs')">🧰 Práce</button>
+        <button data-page="history" onclick="showPage('history')">📜 History</button>
+        <button data-page="payout" onclick="showPage('payout')">🏦 Výplata</button>
+        <button data-page="savings" onclick="showPage('savings')">💎 Sporiaci účet</button>
+        <button data-page="transactions" onclick="showPage('transactions')">💳 Transakcie</button>
+        <button data-page="settings" onclick="showPage('settings')">⚙️ Nastavenia</button>
+    </nav>
+
 </aside>
 
 <main class="main">
@@ -491,12 +520,12 @@ footer {
             <h1 id="pageTitle">Dashboard</h1>
             <p>Vitaj v DomaceEuroPrace! 💜</p>
         </div>
-        <div class="badge">● Systém aktívny</div>
+        <div class="badge" id="userBadge">● Používateľ</div>
     </div>
 
     <!-- DASHBOARD -->
 
-    <div id="dashboard">
+    <section id="dashboard" class="page">
 
         <div class="balance-card">
             <div class="balance-label">TVOJ AKTUÁLNY ZOSTATOK</div>
@@ -505,6 +534,7 @@ footer {
             <div class="balance-actions">
                 <button class="primary-btn" onclick="showPage('jobs')">＋ Pridať prácu</button>
                 <button class="secondary-btn" onclick="showPage('payout')">🏦 Výplata</button>
+                <button class="secondary-btn" onclick="showPage('savings')">💎 Sporenie</button>
             </div>
         </div>
 
@@ -530,73 +560,63 @@ footer {
 
         <div class="section">
             <div class="section-header">
-                <div>
-                    <h2>⚡ Tvoje práce</h2>
-                    <p>Vyber si prácu a začni zarábať.</p>
-                </div>
+                <h2>⚡ Tvoje práce</h2>
+                <p>Vyber si prácu a začni zarábať.</p>
             </div>
             <div class="job-grid" id="dashboardJobs"></div>
         </div>
-    </div>
 
-    <!-- JOBS -->
+    </section>
 
-    <div id="jobs" class="hidden">
+    <!-- PRACE -->
+
+    <section id="jobs" class="page hidden">
 
         <div class="section">
-            <div class="section-header">
-                <div>
-                    <h2>➕ Vytvoriť novú prácu</h2>
-                    <p>Vytvor si vlastnú domácu pracovnú ponuku.</p>
-                </div>
-            </div>
+            <h2>➕ Vytvoriť novú prácu</h2>
+            <p class="account-info">Vytvor si vlastnú domácu pracovnú ponuku.</p>
 
             <form id="jobForm">
                 <label>Názov práce</label>
-                <input id="jobName" placeholder="Napr. Upratanie izby" required maxlength="50">
+                <input id="jobName" maxlength="50" placeholder="Napr. Upratanie izby" required>
 
                 <label>Odmena (€)</label>
-                <input id="jobReward" type="number" placeholder="Napr. 5" min="0.01" max="1000000" step="0.01" required>
+                <input id="jobReward" type="number" min="0.01" max="1000000" step="0.01" placeholder="Napr. 5" required>
 
-                <button class="form-btn" type="submit">＋ Uložiť prácu</button>
+                <button class="form-btn">＋ Uložiť prácu</button>
             </form>
         </div>
 
         <div class="section">
-            <div class="section-header">
-                <div>
-                    <h2>🧰 Všetky tvoje práce</h2>
-                    <p>Tu nájdeš všetky uložené pracovné ponuky.</p>
-                </div>
-            </div>
-
+            <h2>🧰 Všetky tvoje práce</h2>
+            <p class="account-info">Práce môžeš otvoriť alebo vymazať.</p>
             <div class="job-grid" id="allJobs"></div>
         </div>
-    </div>
+
+    </section>
 
     <!-- HISTORY -->
 
-    <div id="history" class="hidden">
+    <section id="history" class="page hidden">
         <div class="section">
-            <div class="section-header">
-                <div>
-                    <h2>📜 História prác</h2>
-                    <p>Každé otvorenie práce sa tu zaznamená.</p>
-                </div>
-            </div>
+            <h2>📜 História prác</h2>
+            <p class="account-info">Všetky práce, ktoré si otvoril.</p>
             <div id="historyList"></div>
         </div>
-    </div>
+    </section>
 
-    <!-- PAYOUT -->
+    <!-- VYPLATA -->
 
-    <div id="payout" class="hidden">
-        <div class="section">
+    <section id="payout" class="page hidden">
+        <div class="section payout-box">
+
             <button class="modal-x" onclick="showPage('dashboard')">✕</button>
 
             <h2>🏦 Tvoja výplata</h2>
-            <p style="color:var(--muted);margin-top:10px">
-                Tu si môžeš vyplatiť všetky svoje zarobené peniaze.
+
+            <p class="account-info">
+                Potvrdením výplaty sa vynuluje iba aktuálny zostatok.
+                Sporiaci účet zostane nedotknutý.
             </p>
 
             <div class="payout-amount" id="payoutAmount">1,00 €</div>
@@ -604,290 +624,661 @@ footer {
             <button class="primary-btn" onclick="confirmPayout()">
                 💶 POTVRDIŤ VÝPLATU
             </button>
+
         </div>
-    </div>
+    </section>
 
-    <!-- SETTINGS -->
+    <!-- SPORIACI UCET -->
 
-    <div id="settings" class="hidden">
+    <section id="savings" class="page hidden">
+
+        <div class="savings-card">
+            <div style="font-size:35px">💎</div>
+            <h2>TVÔJ SPORIACI ÚČET</h2>
+            <div class="amount" id="savingsBalance">0,00 €</div>
+            <p>Tvoje odložené virtuálne peniaze.</p>
+        </div>
+
+        <div class="grid">
+
+            <div class="stat-card">
+                <div class="stat-icon">💰</div>
+                <small>Aktuálny zostatok</small>
+                <h2 id="savingsCurrentBalance">1,00 €</h2>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">💎</div>
+                <small>Sporiaci účet</small>
+                <h2 id="savingsStat">0,00 €</h2>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">🏦</div>
+                <small>Spolu peniaze</small>
+                <h2 id="totalMoney">1,00 €</h2>
+            </div>
+
+        </div>
+
+        <div class="transfer-grid">
+
+            <div class="transfer-card">
+                <h3>📥 Vložiť na sporenie</h3>
+                <p>Presuň peniaze z aktuálneho zostatku na sporiaci účet.</p>
+
+                <form id="depositForm">
+                    <label>Suma (€)</label>
+                    <input id="depositAmount" type="number" min="0.01" step="0.01" placeholder="Napr. 10" required>
+                    <button class="primary-btn">VLOŽIŤ PENIAZE</button>
+                </form>
+            </div>
+
+            <div class="transfer-card">
+                <h3>📤 Vybrať zo sporenia</h3>
+                <p>Presuň peniaze zo sporiaceho účtu späť na aktuálny zostatok.</p>
+
+                <form id="withdrawForm">
+                    <label>Suma (€)</label>
+                    <input id="withdrawAmount" type="number" min="0.01" step="0.01" placeholder="Napr. 5" required>
+                    <button class="primary-btn">VYBRAŤ PENIAZE</button>
+                </form>
+            </div>
+
+        </div>
+
+        <div class="section" style="margin-top:20px">
+            <h2>🔒 Ochrana úspor</h2>
+            <p class="account-info">
+                Výplata ani reset nezmenia sporiaci účet.
+                Úspory môžeš presunúť späť iba cez výber zo sporenia.
+            </p>
+        </div>
+
+    </section>
+
+    <!-- TRANSAKCIE -->
+
+    <section id="transactions" class="page hidden">
         <div class="section">
-            <h2>⚙️ Nastavenia</h2>
-            <p style="color:var(--muted);margin:12px 0 20px">
-                Spravuj svoj virtuálny účet.
+            <h2>💳 Transakcie</h2>
+            <p class="account-info">Prehľad pohybov peňazí s dátumom, časom a sumou.</p>
+            <div id="transactionsList"></div>
+        </div>
+    </section>
+
+    <!-- NASTAVENIA -->
+
+    <section id="settings" class="page hidden">
+
+        <div class="section">
+            <h2>⚙️ Nastavenia účtu</h2>
+
+            <p class="account-info">
+                Prihlásený používateľ:
+                <strong id="settingsUsername">-</strong>
             </p>
 
-            <button class="danger" style="padding:14px;border-radius:10px;font-weight:800"
-                onclick="resetAccount()">
-                🔄 Vynulovať účet
+            <button class="danger-btn" onclick="resetBalance()">
+                🔄 Vynulovať aktuálny zostatok
             </button>
 
-            <p style="color:var(--muted);margin-top:15px">
-                Reset nastaví zostatok na 0 €. História a pracovné ponuky zostanú zachované.
+            <p class="account-info">
+                Vynuluje sa iba aktuálny zostatok.
+                Sporiaci účet zostane zachovaný.
             </p>
+
+            <hr style="border:0;border-top:1px solid #293650;margin:24px 0">
+
+            <h2>🚪 Odhlásenie</h2>
+            <p class="account-info">Tvoje uložené údaje zostanú zachované.</p>
+
+            <button class="danger-btn" onclick="logout()">LOG OUT</button>
         </div>
-    </div>
+
+    </section>
 
     <footer>DomaceEuroPrace © 2026 | Tvoja domáca ekonomika 💶</footer>
+
 </main>
+</div>
 
-<!-- MODAL PRÁCE -->
+<!-- OKNO PRACE -->
 
-<div class="modal-bg hidden" id="jobModal">
+<div id="jobModal" class="modal-bg hidden">
+
     <div class="modal">
+
         <button class="modal-x" onclick="closeModal()">✕</button>
 
         <h2 id="modalName">Práca</h2>
-        <p id="modalDescription">Informácie o práci.</p>
+        <p id="modalDescription">Odmena za dokončenie práce:</p>
 
         <div class="payout-amount" id="modalReward">0,00 €</div>
 
         <div class="modal-buttons">
             <button class="primary-btn" id="startButton" onclick="startJob()">▶ ZAČAŤ PRÁCU</button>
             <button class="primary-btn hidden" id="finishButton" onclick="finishJob()">✅ HOTOVO</button>
-            <button class="danger hidden" id="cancelButton" onclick="cancelJob()">✕ UKONČIŤ PRÁCU</button>
+            <button class="danger-btn hidden" id="cancelButton" onclick="cancelJob()">✕ UKONČIŤ PRÁCU</button>
         </div>
+
     </div>
+
 </div>
 
 <script>
+"use strict";
 
-let data = JSON.parse(localStorage.getItem("domaceEuroData")) || {
-    balance: 1,
-    jobs: [],
-    history: [],
-    completed: 0,
-    activeHistoryId: null
-};
+/* ULOZISKO */
 
-let currentJobId = null;
+const USERS_KEY = "domaceEuroUsers_v1";
+const SESSION_KEY = "domaceEuroSession_v1";
+
+let users = readUsers();
+let currentUsername = null;
+let data = null;
 let currentHistoryId = null;
 
-function save() {
-    localStorage.setItem("domaceEuroData", JSON.stringify(data));
-    update();
+function readUsers() {
+    try {
+        return JSON.parse(localStorage.getItem(USERS_KEY)) || {};
+    } catch {
+        return {};
+    }
 }
 
-function money(value) {
-    return Number(value).toLocaleString("sk-SK", {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2
+function createId() {
+    return Date.now().toString(36) + Math.random().toString(36).slice(2);
+}
+
+function moneyToCents(value) {
+    let n = Number(value);
+    if (!Number.isFinite(n) || n < 0) return 0;
+    return Math.round(n * 100);
+}
+
+function money(cents) {
+    return (cents / 100).toLocaleString("sk-SK", {
+        minimumFractionDigits:2,
+        maximumFractionDigits:2
     }) + " €";
 }
 
-function showPage(page, button) {
-    ["dashboard","jobs","history","payout","settings"].forEach(p => {
-        document.getElementById(p).classList.add("hidden");
+function defaultData() {
+    return {
+        balanceCents:100,
+        savingsCents:0,
+        jobs:[],
+        history:[],
+        transactions:[],
+        activeHistoryId:null
+    };
+}
+
+function normalizeData(raw) {
+    let base = defaultData();
+    if (!raw) return base;
+
+    return {
+        ...base,
+        ...raw,
+        jobs:Array.isArray(raw.jobs) ? raw.jobs : [],
+        history:Array.isArray(raw.history) ? raw.history : [],
+        transactions:Array.isArray(raw.transactions) ? raw.transactions : [],
+        balanceCents:Math.max(0,Number(raw.balanceCents ?? 100)),
+        savingsCents:Math.max(0,Number(raw.savingsCents ?? 0))
+    };
+}
+
+function saveUsers() {
+    try {
+        localStorage.setItem(USERS_KEY,JSON.stringify(users));
+        return true;
+    } catch {
+        alert("Nepodarilo sa uložiť údaje.");
+        return false;
+    }
+}
+
+function saveData() {
+    if (!currentUsername || !data) return;
+    users[currentUsername].data = data;
+    saveUsers();
+}
+
+/* PRIHLASOVANIE */
+
+function setAuthMode(mode) {
+    let login = mode === "login";
+
+    document.getElementById("loginForm").classList.toggle("hidden",!login);
+    document.getElementById("signupForm").classList.toggle("hidden",login);
+
+    document.getElementById("loginTab").classList.toggle("active",login);
+    document.getElementById("signupTab").classList.toggle("active",!login);
+
+    document.getElementById("authMessage").textContent = "";
+}
+
+async function hashPassword(password,saltHex) {
+    if (!crypto.subtle) throw new Error("Prihlasovanie vyžaduje HTTPS.");
+
+    let salt = saltHex
+        ? Uint8Array.from(saltHex.match(/.{2}/g),x=>parseInt(x,16))
+        : crypto.getRandomValues(new Uint8Array(16));
+
+    let key = await crypto.subtle.importKey(
+        "raw",
+        new TextEncoder().encode(password),
+        "PBKDF2",
+        false,
+        ["deriveBits"]
+    );
+
+    let bits = await crypto.subtle.deriveBits({
+        name:"PBKDF2",
+        salt,
+        iterations:120000,
+        hash:"SHA-256"
+    },key,256);
+
+    let hash = Array.from(new Uint8Array(bits),x=>x.toString(16).padStart(2,"0")).join("");
+    let saltString = Array.from(salt,x=>x.toString(16).padStart(2,"0")).join("");
+
+    return {hash,salt:saltString};
+}
+
+function authMessage(message) {
+    document.getElementById("authMessage").textContent = message;
+}
+
+async function signUp(event) {
+    event.preventDefault();
+
+    let username = document.getElementById("signupUsername").value.trim();
+    let password = document.getElementById("signupPassword").value;
+    let key = username.toLowerCase();
+
+    if (!/^[a-zA-Z0-9_]{3,20}$/.test(username)) {
+        authMessage("Použi 3 až 20 písmen, číslic alebo _.");
+        return;
+    }
+
+    if (password.length < 6) {
+        authMessage("Heslo musí mať aspoň 6 znakov.");
+        return;
+    }
+
+    if (users[key]) {
+        authMessage("Toto meno už existuje.");
+        return;
+    }
+
+    try {
+        let credentials = await hashPassword(password);
+
+        users[key] = {
+            username,
+            passwordHash:credentials.hash,
+            salt:credentials.salt,
+            data:defaultData()
+        };
+
+        if (!saveUsers()) return;
+
+        startSession(key);
+    } catch(error) {
+        authMessage(error.message);
+    }
+}
+
+async function logIn(event) {
+    event.preventDefault();
+
+    let username = document.getElementById("loginUsername").value.trim();
+    let password = document.getElementById("loginPassword").value;
+    let key = username.toLowerCase();
+
+    let account = users[key];
+
+    if (!account) {
+        authMessage("Účet sa nenašiel.");
+        return;
+    }
+
+    try {
+        let result = await hashPassword(password,account.salt);
+
+        if (result.hash !== account.passwordHash) {
+            authMessage("Nesprávne heslo.");
+            return;
+        }
+
+        startSession(key);
+    } catch(error) {
+        authMessage(error.message);
+    }
+}
+
+function startSession(key) {
+    currentUsername = key;
+    data = normalizeData(users[key].data);
+
+    users[key].data = data;
+
+    localStorage.setItem(SESSION_KEY,key);
+
+    document.getElementById("authScreen").classList.add("hidden");
+    document.getElementById("appShell").classList.remove("hidden");
+
+    document.getElementById("userBadge").textContent = "● " + users[key].username;
+    document.getElementById("settingsUsername").textContent = users[key].username;
+
+    saveData();
+    showPage("dashboard");
+}
+
+function logout() {
+    if (!confirm("Naozaj sa chceš odhlásiť?")) return;
+
+    saveData();
+
+    currentUsername = null;
+    data = null;
+    currentHistoryId = null;
+
+    localStorage.removeItem(SESSION_KEY);
+
+    document.getElementById("appShell").classList.add("hidden");
+    document.getElementById("authScreen").classList.remove("hidden");
+
+    document.getElementById("loginForm").reset();
+    document.getElementById("signupForm").reset();
+
+    setAuthMode("login");
+}
+
+/* TRANSAKCIE */
+
+function addTransaction(type,amount,note="") {
+    if (amount <= 0) return;
+
+    data.transactions.unshift({
+        id:createId(),
+        type,
+        amountCents:amount,
+        date:new Date().toISOString(),
+        note
     });
+}
+
+/* MENU */
+
+function showPage(page) {
+    document.querySelectorAll(".page").forEach(x=>x.classList.add("hidden"));
 
     document.getElementById(page).classList.remove("hidden");
 
-    document.getElementById("pageTitle").textContent = {
+    let titles = {
         dashboard:"Dashboard",
         jobs:"Tvoje práce",
         history:"History",
         payout:"Výplata",
+        savings:"Sporiaci účet",
+        transactions:"Transakcie",
         settings:"Nastavenia"
-    }[page];
+    };
 
-    document.querySelectorAll(".nav button").forEach(b => b.classList.remove("active"));
+    document.getElementById("pageTitle").textContent = titles[page];
 
-    if(button) button.classList.add("active");
+    document.querySelectorAll(".nav button").forEach(button=>{
+        button.classList.toggle("active",button.dataset.page===page);
+    });
 
     update();
 }
 
-document.getElementById("jobForm").addEventListener("submit", function(e) {
-    e.preventDefault();
+/* VYTVORENIE PRACE */
+
+document.getElementById("jobForm").addEventListener("submit",event=>{
+    event.preventDefault();
 
     let name = document.getElementById("jobName").value.trim();
-    let reward = Number(document.getElementById("jobReward").value);
+    let reward = moneyToCents(document.getElementById("jobReward").value);
 
-    if(!name || !Number.isFinite(reward) || reward <= 0) return;
-
-    data.jobs.push({
-        id: Date.now() + Math.random(),
-        name,
-        reward
-    });
-
-    this.reset();
-    save();
-
-    alert("🎉 Práca bola úspešne uložená!");
-});
-
-function openJob(id) {
-    let job = data.jobs.find(j => j.id === id);
-    if(!job) return;
-
-    currentJobId = id;
-
-    let historyEntry = {
-        id: Date.now() + Math.random(),
-        jobName: job.name,
-        reward: job.reward,
-        date: new Date().toLocaleString("sk-SK"),
-        status: "Otvorená"
-    };
-
-    data.history.unshift(historyEntry);
-    currentHistoryId = historyEntry.id;
-
-    if(data.activeHistoryId !== null) {
-        currentHistoryId = null;
-    }
-
-    save();
-
-    document.getElementById("modalName").textContent = job.name;
-    document.getElementById("modalDescription").textContent =
-        "Odmena za dokončenie tejto práce:";
-    document.getElementById("modalReward").textContent = money(job.reward);
-
-    let isWorking = data.activeHistoryId === currentHistoryId && currentHistoryId !== null;
-
-    document.getElementById("startButton").classList.toggle("hidden", isWorking || data.activeHistoryId !== null);
-    document.getElementById("finishButton").classList.toggle("hidden", !isWorking);
-    document.getElementById("cancelButton").classList.toggle("hidden", !isWorking);
-
-    document.getElementById("jobModal").classList.remove("hidden");
-}
-
-function startJob() {
-    if(data.activeHistoryId !== null) {
-        alert("Najprv dokonči alebo ukonči svoju aktuálnu prácu!");
+    if (!name || reward <= 0 || reward > 100000000) {
+        alert("Zadaj platný názov a odmenu.");
         return;
     }
 
-    let entry = data.history.find(h => h.id === currentHistoryId);
-    if(!entry) return;
+    data.jobs.push({
+        id:createId(),
+        name,
+        rewardCents:reward
+    });
+
+    event.target.reset();
+    saveData();
+
+    alert("🎉 Práca bola uložená!");
+});
+
+/* VYMAZANIE PRACE */
+
+function deleteJob(id) {
+    let job = data.jobs.find(x=>x.id===id);
+    if (!job) return;
+
+    let active = data.history.find(x=>x.id===data.activeHistoryId);
+
+    if (active && active.jobId===id) {
+        alert("Najprv dokonči alebo ukonči túto prácu.");
+        return;
+    }
+
+    if (!confirm("Naozaj chceš vymazať prácu "+job.name+"?")) return;
+
+    data.jobs = data.jobs.filter(x=>x.id!==id);
+    saveData();
+}
+
+/* OTVORENIE PRACE */
+
+function openJob(id) {
+    let job = data.jobs.find(x=>x.id===id);
+    if (!job) return;
+
+    let active = data.history.find(x=>x.id===data.activeHistoryId);
+    let entry = active && active.jobId===id ? active : null;
+
+    if (!entry) {
+        entry = {
+            id:createId(),
+            jobId:id,
+            jobName:job.name,
+            rewardCents:job.rewardCents,
+            date:new Date().toISOString(),
+            status:"Otvorená"
+        };
+
+        data.history.unshift(entry);
+    }
+
+    currentHistoryId = entry.id;
+
+    document.getElementById("modalName").textContent = job.name;
+    document.getElementById("modalReward").textContent = money(job.rewardCents);
+    document.getElementById("jobModal").classList.remove("hidden");
+
+    saveData();
+    renderModalState();
+}
+
+function renderModalState() {
+    let entry = data.history.find(x=>x.id===currentHistoryId);
+    if (!entry) return;
+
+    let active = data.activeHistoryId===entry.id;
+    let otherActive = data.activeHistoryId && !active;
+
+    document.getElementById("startButton").classList.toggle("hidden",active||otherActive);
+    document.getElementById("finishButton").classList.toggle("hidden",!active);
+    document.getElementById("cancelButton").classList.toggle("hidden",!active);
+
+    document.getElementById("modalDescription").textContent =
+        active ? "Práca je rozpracovaná."
+        : otherActive ? "Najprv dokonči aktuálnu prácu."
+        : "Odmena za dokončenie práce:";
+}
+
+function startJob() {
+    if (data.activeHistoryId) {
+        alert("Najprv dokonči alebo ukonči aktuálnu prácu.");
+        return;
+    }
+
+    let entry = data.history.find(x=>x.id===currentHistoryId);
+    if (!entry) return;
 
     entry.status = "Rozpracovaná";
-    data.activeHistoryId = currentHistoryId;
+    data.activeHistoryId = entry.id;
 
-    save();
-
-    document.getElementById("startButton").classList.add("hidden");
-    document.getElementById("finishButton").classList.remove("hidden");
-    document.getElementById("cancelButton").classList.remove("hidden");
+    saveData();
+    renderModalState();
 }
 
 function finishJob() {
-    let entry = data.history.find(h => h.id === currentHistoryId);
-    if(!entry || data.activeHistoryId !== currentHistoryId) return;
+    let entry = data.history.find(x=>x.id===currentHistoryId);
+    if (!entry || data.activeHistoryId!==entry.id) return;
 
-    data.balance += entry.reward;
-    data.completed++;
+    data.balanceCents += entry.rewardCents;
     entry.status = "Dokončená";
     data.activeHistoryId = null;
 
-    save();
+    addTransaction("Zárobok z práce",entry.rewardCents,entry.jobName);
+
+    saveData();
     closeModal();
 
-    alert("🎉 Práca dokončená! Získal si " + money(entry.reward));
+    alert("🎉 Získal si "+money(entry.rewardCents));
 }
 
 function cancelJob() {
-    let entry = data.history.find(h => h.id === currentHistoryId);
-    if(!entry || data.activeHistoryId !== currentHistoryId) return;
+    let entry = data.history.find(x=>x.id===currentHistoryId);
+    if (!entry || data.activeHistoryId!==entry.id) return;
 
     entry.status = "Zrušená";
     data.activeHistoryId = null;
 
-    save();
+    saveData();
     closeModal();
 
-    alert("Práca bola ukončená. Odmenu si nedostal.");
+    alert("Práca bola ukončená. Odmenu nedostaneš.");
 }
 
 function closeModal() {
     document.getElementById("jobModal").classList.add("hidden");
-    currentJobId = null;
     currentHistoryId = null;
 }
 
+/* VYPLATA */
+
 function confirmPayout() {
-    if(data.balance <= 0) {
+    let amount = data.balanceCents;
+
+    if (amount<=0) {
         alert("Nemáš žiadne peniaze na vyplatenie.");
         return;
     }
 
-    if(!confirm("Naozaj chceš vyplatiť " + money(data.balance) + "? Zostatok bude 0 €."))
-        return;
+    if (!confirm("Vyplatiť "+money(amount)+"? Zostatok bude 0 €. Sporenie zostane zachované.")) return;
 
-    data.balance = 0;
-    save();
+    addTransaction("Výplata",amount,"Vyplatenie aktuálneho zostatku");
 
-    alert("💶 Výplata bola úspešná! Tvoj zostatok je 0 €.");
+    data.balanceCents = 0;
+
+    saveData();
+    alert("💶 Výplata úspešná! Zostatok je 0 €.");
+
     showPage("dashboard");
 }
 
-function resetAccount() {
-    if(!confirm("Naozaj chceš vynulovať svoj účet?")) return;
+/* RESET */
 
-    data.balance = 0;
-    save();
+function resetBalance() {
+    let amount = data.balanceCents;
 
-    alert("Účet bol vynulovaný na 0 €.");
+    if (!confirm("Naozaj chceš vynulovať aktuálny zostatok?")) return;
+
+    addTransaction("Vynulovanie zostatku",amount,"Ručný reset");
+
+    data.balanceCents = 0;
+
+    saveData();
+
+    alert("Zostatok je 0 €. Sporiaci účet zostal zachovaný.");
 }
 
-function update() {
-    document.getElementById("balance").textContent = money(data.balance);
-    document.getElementById("payoutAmount").textContent = money(data.balance);
+/* SPORIACI UCET - VKLADANIE */
 
-    document.getElementById("jobCount").textContent = data.jobs.length;
-    document.getElementById("completedCount").textContent = data.completed;
-    document.getElementById("historyCount").textContent = data.history.length;
+document.getElementById("depositForm").addEventListener("submit",event=>{
+    event.preventDefault();
 
-    renderJobs();
-    renderHistory();
-}
+    let amount = moneyToCents(document.getElementById("depositAmount").value);
 
-function renderJobs() {
-    let html = "";
+    if (amount<=0) {
+        alert("Zadaj platnú sumu.");
+        return;
+    }
 
-    data.jobs.forEach(job => {
-        html += `
-            <div class="job">
-                <h3>${escapeHTML(job.name)}</h3>
-                <p>Domáca práca</p>
-                <div class="job-price">${money(job.reward)}</div>
-                <button onclick="openJob(${job.id})">OTVORIŤ PRÁCU →</button>
-            </div>
-        `;
-    });
+    if (amount>data.balanceCents) {
+        alert("Nemáš dostatok peňazí na aktuálnom účte.");
+        return;
+    }
 
-    let empty = '<div class="empty">Zatiaľ nemáš žiadne práce. Vytvor si prvú! 💶</div>';
+    data.balanceCents -= amount;
+    data.savingsCents += amount;
 
-    document.getElementById("allJobs").innerHTML = html || empty;
-    document.getElementById("dashboardJobs").innerHTML = html || empty;
-}
+    addTransaction("Vklad na sporiaci účet",amount,"Presun na sporenie");
 
-function renderHistory() {
-    let html = "";
+    event.target.reset();
+    saveData();
 
-    data.history.forEach(entry => {
-        let color = entry.status === "Dokončená" ? "green" :
-                    entry.status === "Zrušená" ? "red" : "yellow";
+    alert("💎 Vložil si "+money(amount)+" na sporenie.");
+});
 
-        html += `
-            <div class="history-item">
-                <div>
-                    <strong>${escapeHTML(entry.jobName)}</strong>
-                    <small>${entry.date}</small>
-                    <div class="status ${color}">${entry.status}</div>
-                </div>
-                <strong>${money(entry.reward)}</strong>
-            </div>
-        `;
-    });
+/* SPORIACI UCET - VYBERANIE */
 
-    document.getElementById("historyList").innerHTML =
-        html || '<div class="empty">Tvoja história je zatiaľ prázdna. 📜</div>';
-}
+document.getElementById("withdrawForm").addEventListener("submit",event=>{
+    event.preventDefault();
+
+    let amount = moneyToCents(document.getElementById("withdrawAmount").value);
+
+    if (amount<=0) {
+        alert("Zadaj platnú sumu.");
+        return;
+    }
+
+    if (amount>data.savingsCents) {
+        alert("Na sporiacom účte nemáš dostatok peňazí.");
+        return;
+    }
+
+    data.savingsCents -= amount;
+    data.balanceCents += amount;
+
+    addTransaction("Výber zo sporiaceho účtu",amount,"Presun na aktuálny účet");
+
+    event.target.reset();
+    saveData();
+
+    alert("💰 Presunul si "+money(amount)+" späť na aktuálny účet.");
+});
+
+/* ZOBRAZENIE PRAC */
 
 function escapeHTML(text) {
-    return String(text).replace(/[&<>"']/g, char => ({
+    return String(text).replace(/[&<>"']/g,char=>({
         "&":"&amp;",
         "<":"&lt;",
         ">":"&gt;",
@@ -896,7 +1287,116 @@ function escapeHTML(text) {
     })[char]);
 }
 
-update();
+function renderJobs() {
+    let html = data.jobs.map(job=>`
+        <div class="job">
+            <h3>${escapeHTML(job.name)}</h3>
+            <p>Domáca práca</p>
+            <div class="job-price">${money(job.rewardCents)}</div>
+            <div class="job-actions">
+                <button class="open-btn" onclick="openJob('${job.id}')">OTVORIŤ PRÁCU →</button>
+                <button class="delete-btn" onclick="deleteJob('${job.id}')">🗑️ VYMAZAŤ</button>
+            </div>
+        </div>
+    `).join("");
+
+    let empty = '<div class="empty">Zatiaľ nemáš žiadne práce. 💶</div>';
+
+    document.getElementById("allJobs").innerHTML = html||empty;
+    document.getElementById("dashboardJobs").innerHTML = html||empty;
+}
+
+/* HISTORY */
+
+function renderHistory() {
+    let html = data.history.map(entry=>{
+        let color = entry.status==="Dokončená" ? "green"
+            : entry.status==="Zrušená" ? "red" : "yellow";
+
+        return `
+            <div class="history-item">
+                <div>
+                    <strong>${escapeHTML(entry.jobName)}</strong>
+                    <small>${new Date(entry.date).toLocaleString("sk-SK")}</small>
+                    <div class="status ${color}">${escapeHTML(entry.status)}</div>
+                </div>
+                <strong>${money(entry.rewardCents)}</strong>
+            </div>
+        `;
+    }).join("");
+
+    document.getElementById("historyList").innerHTML =
+        html||'<div class="empty">Tvoja história je zatiaľ prázdna. 📜</div>';
+}
+
+/* TRANSAKCIE */
+
+function transactionIcon(type) {
+    if (type==="Výplata") return "🏦";
+    if (type==="Vklad na sporiaci účet") return "💎";
+    if (type==="Výber zo sporiaceho účtu") return "📤";
+    if (type==="Zárobok z práce") return "✅";
+    if (type==="Vynulovanie zostatku") return "🔄";
+    return "💳";
+}
+
+function renderTransactions() {
+    let html = data.transactions.map(item=>`
+        <div class="transaction-item">
+            <div>
+                <strong>${transactionIcon(item.type)} ${escapeHTML(item.type)}</strong>
+                <small>${new Date(item.date).toLocaleString("sk-SK")} ${escapeHTML(item.note||"")}</small>
+            </div>
+            <div class="transaction-amount ${
+                item.type==="Zárobok z práce"||item.type==="Výber zo sporiaceho účtu"
+                ? "income" : "outcome"
+            }">${money(item.amountCents)}</div>
+        </div>
+    `).join("");
+
+    document.getElementById("transactionsList").innerHTML =
+        html||'<div class="empty">Zatiaľ nemáš žiadne transakcie. 💳</div>';
+}
+
+/* AKTUALIZACIA */
+
+function update() {
+    if (!data) return;
+
+    document.getElementById("balance").textContent = money(data.balanceCents);
+    document.getElementById("payoutAmount").textContent = money(data.balanceCents);
+
+    document.getElementById("jobCount").textContent = data.jobs.length;
+
+    document.getElementById("completedCount").textContent =
+        data.history.filter(x=>x.status==="Dokončená").length;
+
+    document.getElementById("historyCount").textContent = data.history.length;
+
+    document.getElementById("savingsBalance").textContent = money(data.savingsCents);
+    document.getElementById("savingsCurrentBalance").textContent = money(data.balanceCents);
+    document.getElementById("savingsStat").textContent = money(data.savingsCents);
+
+    document.getElementById("totalMoney").textContent =
+        money(data.balanceCents+data.savingsCents);
+
+    renderJobs();
+    renderHistory();
+    renderTransactions();
+}
+
+/* SPUSTENIE */
+
+document.getElementById("loginForm").addEventListener("submit",logIn);
+document.getElementById("signupForm").addEventListener("submit",signUp);
+
+(function restoreSession() {
+    let session = localStorage.getItem(SESSION_KEY);
+
+    if (session && users[session]) {
+        startSession(session);
+    }
+})();
 
 </script>
 
